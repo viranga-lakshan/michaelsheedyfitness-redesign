@@ -219,7 +219,12 @@ body.trainer .t-reelbar{margin-top:26px}
 .ap-check{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;color:#d6d1c6}.ap-check input{width:20px;height:20px;margin-top:2px;flex:0 0 20px;accent-color:var(--acc)}
 .ap-err{min-height:22px;margin:8px 0 0;color:#ff8f7a;font-weight:600;font-size:14px}
 .ap-nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}.ap-nav .btn{min-height:48px}.ap-nav .ap-next{margin-left:auto}
-.ap-done{padding:10px 0 6px;outline:none}.ap-done h2{font:800 34px/1 var(--thead);text-transform:uppercase;color:var(--acc);margin:0 0 12px}.ap-done p{color:#d6d1c6;font-size:17px}
+.ap-done{padding:14px 0 6px;outline:none;text-align:center}.ap-done h2{font:800 clamp(26px,5vw,34px)/1.1 var(--thead);text-transform:uppercase;color:#f4f1ea;margin:14px 0 10px}.ap-done p{color:#d6d1c6;font-size:17px;margin:0 auto;max-width:440px}
+.ap-ok{display:grid;place-items:center;width:68px;height:68px;margin:0 auto;border-radius:50%;background:var(--acc);box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 18%,transparent)}.ap-ok svg{width:34px;height:34px;fill:none;stroke:var(--acc-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:apck .5s .15s ease forwards}
+@keyframes apck{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.ap-ok svg{animation:none;stroke-dashoffset:0}}
+.ap-recap{list-style:none;margin:20px auto 0;padding:14px 16px;max-width:440px;border:1px solid rgba(244,241,234,.14);border-radius:12px;background:#0b0b0c;text-align:left;display:grid;gap:8px}.ap-recap:empty{display:none}
+.ap-recap li{display:flex;justify-content:space-between;gap:14px;font-size:15px}.ap-recap li span{color:#a9a397}.ap-recap li b{color:#f4f1ea;text-align:right}
+.ap-demo{margin-top:16px!important;font-size:14px!important;color:var(--acc)!important;font-weight:700}.ap-done .ap-close{margin-top:22px;min-width:160px}
 @media (max-width:960px){.t-inc-grid{grid-template-columns:1fr}.t-steps{grid-template-columns:1fr 1fr;row-gap:34px}}
 @media (max-width:560px){.t-inc-list{grid-template-columns:1fr}.t-steps{grid-template-columns:1fr}}
 .ap [hidden]{display:none!important}

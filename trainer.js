@@ -67,7 +67,7 @@
     var bar = dlg.querySelector('.ap-bar i'), cnt = dlg.querySelector('.ap-count b'), err = dlg.querySelector('.ap-err'), back = dlg.querySelector('.ap-back'), next = dlg.querySelector('.ap-next');
     var done = dlg.querySelector('.ap-done'), k = 0, opened = 0, sending = false, last = null;
     var show = function (i) {
-      k = i; steps.forEach(function (s, j) { s.hidden = j !== i; }); done.hidden = true; err.textContent = '';
+      bar.style.transition = ''; dlg.querySelector('.ap-count').hidden = false; k = i; steps.forEach(function (s, j) { s.hidden = j !== i; }); done.hidden = true; err.textContent = '';
       bar.style.width = ((i + 1) / steps.length * 100) + '%'; cnt.textContent = i + 1; back.hidden = i === 0; next.hidden = false;
       next.textContent = i === steps.length - 1 ? 'Send application' : 'Next';
       var f = steps[i].querySelector('input:not([type=hidden]),textarea'); if (f) setTimeout(function () { f.focus(); }, 30);
@@ -88,16 +88,21 @@
       var g = s.querySelector('[data-req]'); if (!bad && g && !s.querySelector('input[name="' + g.dataset.req + '"]:checked')) bad = 'Please choose one.';
       err.textContent = bad; return !bad;
     };
-    var finish = function (text) {
+    var finish = function (text, demo) {
       steps.forEach(function (s) { s.hidden = true; }); done.hidden = false; done.querySelector('.ap-done-t').textContent = text;
-      bar.style.width = '100%'; back.hidden = true; next.hidden = true; err.textContent = ''; dlg.querySelector('.ap-count').hidden = true; done.focus();
+      done.querySelector('.ap-done-h').textContent = demo ? 'Here is how it works.' : 'Application received.';
+      var d = data(), rows = [['Goal', d.goal], ['Experience', d.experience], ['Start', d.start], ['Budget', d.budget]].filter(function (r) { return r[1]; }), ul = done.querySelector('.ap-recap'); ul.innerHTML = '';
+      rows.forEach(function (r) { var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'); a.textContent = r[0]; b.textContent = r[1]; li.appendChild(a); li.appendChild(b); ul.appendChild(li); });
+      done.querySelector('.ap-demo').hidden = !demo;
+      bar.style.transition = 'none'; bar.style.width = '100%'; back.hidden = true; next.hidden = true; err.textContent = ''; dlg.querySelector('.ap-count').hidden = true; done.focus();
     };
+    done.querySelector('.ap-close').addEventListener('click', function () { dlg.close(); });
     var data = function () { var o = {}; new FormData(form).forEach(function (v, n) { if (n !== 'website') o[n] = String(v).slice(0, 800); }); return o; };
     var send = function () {
       if (sending) return;
-      if (form.website.value || Date.now() - opened < 2500) { finish('Thank you. We will be in touch.'); return; }        // filled by a robot, or far too fast
+      if (form.website.value || Date.now() - opened < 2500) { finish('Thank you. We will be in touch.', false); return; }        // filled by a robot, or far too fast
       var d = data();
-      if (A.mode === 'demo') { finish('This is a concept site, so nothing was sent. On the live site this application goes straight to the coach.'); return; }
+      if (A.mode === 'demo') { finish('This is how a visitor applies. On the live website, the application goes straight to the coach\'s email and they reply to the visitor.', true); return; }
       if (A.mode === 'mail' && A.email) {
         var body = Object.keys(d).map(function (n) { return n + ': ' + d[n]; }).join('\n');
         location.href = 'mailto:' + A.email + '?subject=' + encodeURIComponent('Coaching application from ' + (d.name || '')) + '&body=' + encodeURIComponent(body);
