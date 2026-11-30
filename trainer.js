@@ -97,10 +97,11 @@
       bar.style.transition = 'none'; bar.style.width = '100%'; back.hidden = true; next.hidden = true; err.textContent = ''; dlg.querySelector('.ap-count').hidden = true; done.focus();
     };
     done.querySelector('.ap-close').addEventListener('click', function () { dlg.close(); });
-    var data = function () { var o = {}; new FormData(form).forEach(function (v, n) { if (n !== 'website') o[n] = String(v).slice(0, 800); }); return o; };
+    var data = function () { var o = {}; new FormData(form).forEach(function (v, n) { if (n !== 'fld_7q') o[n] = String(v).slice(0, 800); }); return o; };
     var send = function () {
       if (sending) return;
-      if (form.website.value || Date.now() - opened < 2500) { finish('Thank you. We will be in touch.', false); return; }        // filled by a robot, or far too fast
+      if (form.fld_7q.value) { finish('Thank you. We will be in touch.', false); return; }                  // the hidden trap field was filled: a robot (a real visitor never sees it); it gets a thank-you and nothing is sent
+      if (Date.now() - opened < 2500) { err.textContent = 'One moment, then press Send again.'; return; }          // far too fast for a person: ask again instead of pretending it was sent
       var d = data();
       if (A.mode === 'demo') { finish('This is how a visitor applies. On the live website, the application goes straight to the coach\'s email and they reply to the visitor.', true); return; }
       if (A.mode === 'mail' && A.email) {
