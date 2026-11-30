@@ -110,3 +110,11 @@ body.trainer .dock a.go,body.trainer .dock a.wa{background:var(--acc);color:var(
 @media (max-width:960px){[dir=rtl] body.trainer .t-hero-shade{background:linear-gradient(0deg,#0b0b0c 0%,rgba(11,11,12,.72) 46%,rgba(11,11,12,.15) 100%)}}
 body.trainer .faq summary{font-family:var(--tsans);font-weight:700;font-size:clamp(17px,1.6vw,21px)}
 body.trainer h1,body.trainer h2,body.trainer h3{text-shadow:none}
+
+/* the photo is a tall panel on the right (a portrait fits it), the name sits on the dark left; the menu stays readable over any photo */
+@media (min-width:961px){
+  body.trainer .t-hero-photo{inset:0 0 0 auto;width:58%}
+  body.trainer .t-hero-shade{background:linear-gradient(90deg,#0b0b0c 0%,#0b0b0c 36%,rgba(11,11,12,.6) 50%,rgba(11,11,12,0) 70%),linear-gradient(0deg,#0b0b0c 0%,rgba(11,11,12,0) 30%)}
+  [dir=rtl] body.trainer .t-hero-photo{inset:0 auto 0 0}
+}
+body.trainer .t-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:170px;z-index:2;background:linear-gradient(180deg,rgba(11,11,12,.85),rgba(11,11,12,0));pointer-events:none}
