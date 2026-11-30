@@ -48,6 +48,68 @@
     }
     sync();
   }
+  // before / after: the slider moves the line; keyboard arrows work because it is a real range input
+  $$('.t-ba').forEach(function (f) { var r = f.querySelector('input'); if (r) r.addEventListener('input', function () { f.style.setProperty('--pos', r.value + '%'); }); });
+
+  // application: six short steps in a dialog. A concept site only shows the flow (nothing is sent);
+  // a real site sends it to the coach (free Google Apps Script inbox) or opens an e-mail to the coach.
+  var dlg = document.getElementById('apply');
+  if (dlg && dlg.showModal) {
+    var A = (window.SITE || {}).apply || { mode: 'demo' }, form = dlg.querySelector('form'), steps = Array.prototype.slice.call(dlg.querySelectorAll('.ap-step'));
+    var bar = dlg.querySelector('.ap-bar i'), cnt = dlg.querySelector('.ap-count b'), err = dlg.querySelector('.ap-err'), back = dlg.querySelector('.ap-back'), next = dlg.querySelector('.ap-next');
+    var done = dlg.querySelector('.ap-done'), k = 0, opened = 0, sending = false, last = null;
+    var show = function (i) {
+      k = i; steps.forEach(function (s, j) { s.hidden = j !== i; }); done.hidden = true; err.textContent = '';
+      bar.style.width = ((i + 1) / steps.length * 100) + '%'; cnt.textContent = i + 1; back.hidden = i === 0; next.hidden = false;
+      next.textContent = i === steps.length - 1 ? 'Send application' : 'Next';
+      var f = steps[i].querySelector('input:not([type=hidden]),textarea'); if (f) setTimeout(function () { f.focus(); }, 30);
+    };
+    var open = function (e) { if (e) e.preventDefault(); last = document.activeElement; if (!dlg.open) { show(done.hidden ? k : 0); dlg.showModal(); opened = Date.now(); } };
+    var close = function () { dlg.close(); };
+    dlg.addEventListener('close', function () { if (last && last.focus) last.focus(); });
+    $$('[data-apply]').forEach(function (a) { a.addEventListener('click', open); });
+    dlg.querySelector('.ap-x').addEventListener('click', close);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    var ok = function (i) {
+      var s = steps[i], bad = '';
+      s.querySelectorAll('input[required],textarea[required]').forEach(function (f) {
+        if (bad) return;
+        if (f.type === 'checkbox' ? !f.checked : !f.value.trim()) bad = f.type === 'checkbox' ? 'Please tick the box to agree.' : 'Please fill in your ' + (f.name === 'email' ? 'email' : f.name) + '.';
+        else if (f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(f.value.trim())) bad = 'Please check your email address.';
+      });
+      var g = s.querySelector('[data-req]'); if (!bad && g && !s.querySelector('input[name="' + g.dataset.req + '"]:checked')) bad = 'Please choose one.';
+      err.textContent = bad; return !bad;
+    };
+    var finish = function (text) {
+      steps.forEach(function (s) { s.hidden = true; }); done.hidden = false; done.querySelector('.ap-done-t').textContent = text;
+      bar.style.width = '100%'; back.hidden = true; next.hidden = true; err.textContent = ''; dlg.querySelector('.ap-count').hidden = true; done.focus();
+    };
+    var data = function () { var o = {}; new FormData(form).forEach(function (v, n) { if (n !== 'website') o[n] = String(v).slice(0, 800); }); return o; };
+    var send = function () {
+      if (sending) return;
+      if (form.website.value || Date.now() - opened < 2500) { finish('Thank you. We will be in touch.'); return; }        // filled by a robot, or far too fast
+      var d = data();
+      if (A.mode === 'demo') { finish('This is a concept site, so nothing was sent. On the live site this application goes straight to the coach.'); return; }
+      if (A.mode === 'mail' && A.email) {
+        var body = Object.keys(d).map(function (n) { return n + ': ' + d[n]; }).join('\n');
+        location.href = 'mailto:' + A.email + '?subject=' + encodeURIComponent('Coaching application from ' + (d.name || '')) + '&body=' + encodeURIComponent(body);
+        finish('Your email app opened with the application. Press Send there to finish.'); return;
+      }
+      if (A.mode !== 'send' || !A.url) { finish('Please message the coach on Instagram to apply.'); return; }
+      sending = true; next.disabled = true; next.textContent = 'Sending…';
+      fetch(A.url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'apply', site: A.site, fields: d }) })
+        .then(function () { finish('The coach has your application and will reply to ' + (d.email || 'you') + ' soon.'); })
+        .catch(function () { err.textContent = 'It could not be sent. Check your connection and press Send again.'; })
+        .then(function () { sending = false; next.disabled = false; if (!done.hidden) return; next.textContent = 'Send application'; });
+    };
+    next.addEventListener('click', function () { if (!ok(k)) return; if (k < steps.length - 1) show(k + 1); else send(); });
+    back.addEventListener('click', function () { if (k > 0) show(k - 1); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); next.click(); });
+    form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.type !== 'checkbox') { e.preventDefault(); next.click(); } });
+    dlg.querySelectorAll('.ap-opt input').forEach(function (r) { r.addEventListener('change', function () { err.textContent = ''; setTimeout(function () { if (k < steps.length - 1 && ok(k)) show(k + 1); }, 220); }); });
+    if (location.hash === '#apply') open();
+  }
+
   // hero photo drifts slowly (skipped when the person asked for less motion)
   var hp = document.querySelector('.t-hero-photo img');
   if (hp && document.documentElement.classList.contains('anim')) addEventListener('scroll', function () { if (scrollY < innerHeight) hp.style.transform = 'translateY(' + (scrollY * .12) + 'px) scale(1.06)'; }, { passive: true });
