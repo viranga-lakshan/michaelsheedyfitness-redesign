@@ -9,7 +9,7 @@ body.tr{--bg:#0b0b0c;--card:#141416;--ink:#f4f1ea;--mut:#a9a397;--line:#2c2c30;-
 body.tr input[type=text],body.tr input[type=time],body.tr input[type=tel],body.tr input[type=url],body.tr input[type=date],body.tr input[type=email],body.tr textarea,body.tr select{background:#0b0b0c;color:#f4f1ea;border-color:#3a3a40}
 body.tr button,body.tr .btn{color:var(--acc-ink,#0b0b0c)}body.tr button.sec,body.tr .btn.sec{background:#2a2a2e;color:#f4f1ea}body.tr .chg{background:#1b2118!important}
 body.tr input:focus,body.tr textarea:focus,body.tr button:focus-visible{outline-color:var(--acc)}body.tr .rp{background:#101012;border-color:#3a3a40}body.tr .rph{color:#cfcabf}
-body.tr .ph{background:#101012;border-color:#2c2c30}body.tr .dish{background:#101012;border-color:#2c2c30}body.tr .ph .tag{background:rgba(11,11,12,.88);color:var(--acc)}
+body.tr .pvh{background:#141416;border-bottom-color:#2c2c30}body.tr .pv{background:#141416;border-color:#2c2c30}body.tr .ph{background:#101012;border-color:#2c2c30}body.tr .dish{background:#101012;border-color:#2c2c30}body.tr .ph .tag{background:rgba(11,11,12,.88);color:var(--acc)}
 body.tr .bar{background:rgba(11,11,12,.95)!important;border-top-color:#2c2c30;box-shadow:0 -8px 28px rgba(0,0,0,.5)}body.tr .bar #pvOpen{background:#2a2a2e;color:#f4f1ea}
 body.tr .trialbar{background:#12201a;border-color:#244436;color:#8fe0b0}body.tr .trialbar.out{background:#2a1a14;border-color:#5a3426;color:#ffb199}body.tr .warn{background:#2a2412;border-color:#5a4a1a;color:#e8cf86}
 body.tr .jump a{background:#1f1f23;color:#f4f1ea;border-color:#2c2c30}body.tr a{color:var(--acc)}body.tr .msg.err{background:#2a1512;color:#ff9c8a;border-color:#5a2a22}body.tr .cl{color:#cfcabf}
@@ -18,7 +18,7 @@ header{background:#241810;color:#f4efe8;padding:16px 18px}header h1{margin:0;fon
 main{max-width:720px;margin:0 auto;padding:14px 14px 20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.card h2{margin:0 0 4px;font-size:18px}.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}.hint{font-weight:400;color:var(--mut);font-size:13px}
-input[type=text],input[type=time],input[type=tel],input[type=url],input[type=date],textarea{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=text],input[type=time],input[type=tel],input[type=url],input[type=date],input[type=email],textarea{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 textarea{min-height:92px;resize:vertical}input:focus,textarea:focus,button:focus-visible,.btn:focus-visible{outline:3px solid #e8c9a4;outline-offset:1px;border-color:var(--acc)}
 .chg{border-color:var(--acc)!important;background:#fff9f1}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:130px}
 button,.btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 18px;min-height:44px;cursor:pointer;background:var(--acc);color:#fff;text-align:center;display:inline-block}
@@ -67,11 +67,11 @@ button,.btn{transition:transform .12s,box-shadow .15s,background .15s;box-shadow
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
-<header><div class="logo" id="logo" aria-hidden="true">&#9749;</div><div><h1 id="shopName">Update your website</h1><p>Change your text, opening hours, menu and photos. We check everything before it goes live.</p></div></header>
-<div class="trust"><span>Private link, only for you</span><span>Every change is checked first</span><span>Works on your phone</span></div>
+<header role="banner"><div class="logo" id="logo" aria-hidden="true">&#9749;</div><div><h1 id="shopName">Update your website</h1><p>Change your text, opening hours, menu and photos. We check everything before it goes live.</p></div></header>
+<aside class="trust" aria-label="About this page"><span>Private link, only for you</span><span>Every change is checked first</span><span>Works on your phone</span></aside>
 <div class="shell"><main id="main"><div class="msg" id="loading">Loading your website…</div></main>
 <aside class="pv" id="pv" aria-label="Preview of your website"><div class="pvh"><b>Live preview</b><span class="hint">Your changes show here before you send them.</span><div class="seg" id="pvMode"><button type="button" data-m="phone" class="on">Phone</button><button type="button" data-m="desk">Computer</button></div><button type="button" class="sec sm" id="pvClose">Close</button></div><div class="pvbox phone" id="pvBox"><iframe id="pvf" title="Your website" referrerpolicy="no-referrer"></iframe></div></aside></div>
-<div class="bar" id="bar" hidden><span id="count">No changes yet</span><button class="sec" id="pvOpen" type="button">Preview</button><button id="send" disabled>Send for review</button></div>
+<footer class="bar" id="bar" hidden aria-label="Your changes"><span id="count">No changes yet</span><button class="sec" id="pvOpen" type="button">Preview</button><button id="send" disabled>Send for review</button></footer>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -97,7 +97,7 @@ function start(){
   h+='<div class="card" id="s-hours"><h2>Opening hours</h2><p class="sub">'+(H.known?'':'Your hours are not on the website yet. ')+'Use the 24-hour clock or the time picker.</p>'
    +'<div class="row"><div><label for="ms_open">Monday – Saturday opens</label><input type="time" id="ms_open" data-h="ms_open" value="'+esc(H.ms_open)+'"></div><div><label for="ms_close">closes</label><input type="time" id="ms_close" data-h="ms_close" value="'+esc(H.ms_close)+'"></div></div>'
    +'<div class="row"><div><label for="su_open">Sunday opens</label><input type="time" id="su_open" data-h="su_open" value="'+esc(H.su_open)+'"></div><div><label for="su_close">closes</label><input type="time" id="su_close" data-h="su_close" value="'+esc(H.su_close)+'"></div></div>'
-   +'<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="su_closed" data-h="su_closed" style="width:22px;height:22px"'+(H.su_closed?' checked':'')+'> We are closed on Sundays</label></div>';
+   +'<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="su_closed" data-h="su_closed" style="width:24px;height:24px"'+(H.su_closed?' checked':'')+'> We are closed on Sundays</label></div>';
   h+='<div class="card" id="s-hero"><h2>Main photos</h2><p class="sub">The big pictures at the top. Tap <b>Change</b> to pick a new one from your phone.</p><div class="grid" id="heroG"></div></div>';
   if(TR)h+=trCards();
   h+='<div class="card" id="s-menu"><h2>Menu</h2><p class="sub">Your dishes and drinks. Change a name, a short description or the photo, or add a new one.</p><p class="warn" id="nameWarn" hidden></p><div id="menuG"></div><button class="sec" id="addDish" type="button">+ Add a dish</button></div>';
@@ -126,7 +126,7 @@ function xcards(){var B=D.banner||{},h='';CL=(D.closures||[]).map(function(x){re
   h+='<div class="card" id="s-lk"><h2>Links <span class="hint">(optional)</span></h2><p class="sub">Show your other pages at the bottom of the website. Paste the full address (it starts with https://). Leave empty to hide.</p>'
    +LKS.map(function(l){return '<label for="lk_'+l[0]+'">'+l[1]+'</label><input type="url" id="lk_'+l[0]+'" data-lk="'+l[0]+'" data-max="'+D.limits.link+'" placeholder="https://" value="'+esc((D.links||{})[l[0]]||'')+'" autocomplete="off">'}).join('')+'</div>';
   if((D.videos||[]).length)h+='<div class="card" id="s-vid"><h2>Videos</h2><p class="sub">Choose which videos from your Instagram show on your website (up to '+D.limits.videos+'). Fewer videos make the website faster.</p>'
-   +D.videos.map(function(v,i){return '<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" data-vd="'+esc(v.file)+'" style="width:22px;height:22px"'+(v.use?' checked':'')+'> '+esc(v.label)+'</label>'}).join('')+'</div>';
+   +D.videos.map(function(v,i){return '<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" data-vd="'+esc(v.file)+'" style="width:24px;height:24px"'+(v.use?' checked':'')+'> '+esc(v.label)+'</label>'}).join('')+'</div>';
   return h}
 function drawCl(){var g=$('#clG');g.innerHTML=CL.map(function(x,i){return '<div class="row clrow" style="margin-bottom:8px"><div><label for="cd'+i+'" class="hint">Date</label><input type="date" id="cd'+i+'" data-ci="'+i+'" data-c="d" value="'+esc(x.d)+'"></div><div><label for="cn'+i+'" class="hint">Note (optional)</label><input type="text" id="cn'+i+'" data-ci="'+i+'" data-c="n" data-max="'+D.limits.closure_note+'" placeholder="Poya day" value="'+esc(x.n)+'"></div><div style="flex:none;min-width:0"><button class="sec sm" data-cx="'+i+'" type="button">Remove</button></div></div>'}).join('');
   $$('[data-ci]',g).forEach(function(e){e.oninput=e.onchange=function(){CL[+e.dataset.ci][e.dataset.c]=e.value;update()}});
@@ -145,7 +145,7 @@ function trCards(){var L=D.limits,h='';
    +'<div class="resnew"><h3 style="margin:14px 0 8px;font-size:17px">Add a result</h3><div class="grid rpair"><div class="ph rp" data-rp="before"><div class="rph">Before photo<br><span class="hint">tap to choose</span></div></div><div class="ph rp" data-rp="after"><div class="rph">After photo<br><span class="hint">tap to choose</span></div></div></div>'
    +'<label for="rs_n">Client name or first name <span class="hint">(optional)</span></label><input type="text" id="rs_n" data-max="'+L.result_name+'" autocomplete="off">'
    +'<label for="rs_s">Their story <span class="hint">(2 or 3 lines: goal, what changed, how long)</span></label><textarea id="rs_s" data-max="'+L.result_story+'" rows="3"></textarea>'
-   +'<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="rs_ok" style="width:22px;height:22px"> My client agreed that these photos can be on my website</label>'
+   +'<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="rs_ok" style="width:24px;height:24px;flex:none"> My client agreed that these photos can be on my website</label>'
    +'<p class="warn" id="rsMsg" hidden></p><button class="sec" id="rsAdd" type="button">+ Add this result</button></div></div>';
   return h}
 function trLinksCard(){var V=D.tlinks||{};return '<div class="card" id="s-tl"><h2>Social links and contact</h2><p class="sub">Leave a box empty and that icon or button is not shown on your website.</p>'
