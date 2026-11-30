@@ -4,6 +4,15 @@
 <title>Update your website</title>
 <style>
 :root{--bg:#f4efe8;--card:#fff;--ink:#241810;--mut:#6f5f52;--line:#e3d9cc;--acc:#a8602a;--ok:#2a7d4f;--bad:#b3261e}
+/* personal-trainer sites: the update page is black with the coach's own accent colour, like the website */
+body.tr{--bg:#0b0b0c;--card:#141416;--ink:#f4f1ea;--mut:#a9a397;--line:#2c2c30;--ok:#59d98a;--bad:#ff8f7a}html:has(body.tr){background:#0b0b0c}body.tr{background:#0b0b0c!important}body.tr header{background:#000}body.tr header p{color:#a9a397}
+body.tr input[type=text],body.tr input[type=time],body.tr input[type=tel],body.tr input[type=url],body.tr input[type=date],body.tr input[type=email],body.tr textarea,body.tr select{background:#0b0b0c;color:#f4f1ea;border-color:#3a3a40}
+body.tr button,body.tr .btn{color:var(--acc-ink,#0b0b0c)}body.tr button.sec,body.tr .btn.sec{background:#2a2a2e;color:#f4f1ea}body.tr .chg{background:#1b2118!important}
+body.tr input:focus,body.tr textarea:focus,body.tr button:focus-visible{outline-color:var(--acc)}body.tr .rp{background:#101012;border-color:#3a3a40}body.tr .rph{color:#cfcabf}
+body.tr .ph{background:#101012;border-color:#2c2c30}body.tr .dish{background:#101012;border-color:#2c2c30}body.tr .ph .tag{background:rgba(11,11,12,.88);color:var(--acc)}
+body.tr .bar{background:rgba(11,11,12,.95)!important;border-top-color:#2c2c30;box-shadow:0 -8px 28px rgba(0,0,0,.5)}body.tr .bar #pvOpen{background:#2a2a2e;color:#f4f1ea}
+body.tr .trialbar{background:#12201a;border-color:#244436;color:#8fe0b0}body.tr .trialbar.out{background:#2a1a14;border-color:#5a3426;color:#ffb199}body.tr .warn{background:#2a2412;border-color:#5a4a1a;color:#e8cf86}
+body.tr .jump a{background:#1f1f23;color:#f4f1ea;border-color:#2c2c30}body.tr a{color:var(--acc)}body.tr .msg.err{background:#2a1512;color:#ff9c8a;border-color:#5a2a22}body.tr .cl{color:#cfcabf}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:96px}
 header{background:#241810;color:#f4efe8;padding:16px 18px}header h1{margin:0;font-size:19px}header p{margin:2px 0 0;color:#d9c8bd;font-size:14px}
 main{max-width:720px;margin:0 auto;padding:14px 14px 20px}
@@ -76,7 +85,7 @@ fetch('edit-data.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r
 function start(){
   document.title='Update '+D.name; $('#shopName').textContent='Update '+D.name;$('#logo').textContent=(D.name||'?').trim().charAt(0).toUpperCase();
   if(!TOKEN){fail('This link is not complete. Please open the full private link we sent you, or ask us to send it again.');return}
-  var L=D.limits,T=D.text,C=D.contact,H=D.hours,h='';TR=D.kind==='trainer';
+  var L=D.limits,T=D.text,C=D.contact,H=D.hours,h='';TR=D.kind==='trainer';if(TR){document.body.classList.add('tr');document.documentElement.style.setProperty('--acc',D.accent||'#4cff7a');document.documentElement.style.setProperty('--acc-ink',D.accent_ink||'#0b0b0c')}
   if(D.trial){var tl=D.trial.left;h+='<div class="trialbar'+(tl?'':' out')+'" role="status">'+(tl?'<b>Free changes left: '+tl+' of '+D.trial.limit+'.</b> Change as many things as you like, then press Send. One Send uses one free change.':'<b>You have used all '+D.trial.limit+' free changes.</b> To keep changing your website, please message the person who sent you this link.')+'</div>'}
   h+='<div class="jump"><a href="#s-text">Text</a><a href="#s-hero">Main photos</a><a href="#s-menu">Menu</a><a href="#s-gal">Gallery</a><a href="#s-ann">Announcement</a><a href="#s-cl">Closing days</a><a href="#s-lk">Links</a></div><div class="card" id="s-text"><h2>Main text</h2><p class="sub">The words at the top of your website. To make one word stand out, put <b>*stars*</b> around it, like <b>Good *coffee*, all day.</b></p>'
    +(TR?fld('text','h1','Big headline <span class="hint">(your name, or a short promise)</span>',T.h1,L.h1)+fld('text','sub','Line under the headline',T.sub,L.sub)+fld('text','intro_p','About you',T.intro_p,L.intro_p,true):fld('text','h1','Main headline',T.h1,L.h1)+fld('text','sub','Sub headline',T.sub,L.sub)+fld('text','intro_h2','Intro heading',T.intro_h2,L.intro_h2)+fld('text','intro_p','About your café',T.intro_p,L.intro_p,true))+'</div>';
@@ -130,7 +139,7 @@ function xbuild(ch){var t=($('#bn_t').value||'').trim(),u=$('#bn_u').value||'',B
   if(TR)trBuild(ch);
   var vs=$$('[data-vd]');if(vs.length){var on=vs.filter(function(e){return e.checked}).map(function(e){return e.dataset.vd}),was=D.videos.filter(function(v){return v.use}).map(function(v){return v.file});if(on.slice().sort().join('|')!==was.slice().sort().join('|'))ch.push({kind:'video',files:on})}}
 /* ---- personal-trainer cards: client results (before / after) and social links; each card shows the pictures it changes ---- */
-var TLS=[['tiktok','TikTok','@name'],['facebook','Facebook','name or link'],['youtube','YouTube','@name'],['x','X (Twitter)','@name'],['linkedin','LinkedIn','name or link'],['booking','Booking link','https://calendly.com/...'],['email','Email','you@example.com']];
+var TLS=[['tiktok','TikTok','@name'],['facebook','Facebook','name or link'],['youtube','YouTube','@name'],['x','X (Twitter)','@name'],['linkedin','LinkedIn','name or link'],['reviews','Google reviews','https://g.page/...'],['booking','Booking link','https://calendly.com/...'],['email','Email','you@example.com']];
 function trCards(){var L=D.limits,h='';
   h+='<div class="card" id="s-res"><h2>Client results</h2><p class="sub">Before and after photos of a client, with a short story. <b>Only add photos your client agreed to share.</b> Up to '+L.results+' results.</p><div id="resG"></div>'
    +'<div class="resnew"><h3 style="margin:14px 0 8px;font-size:17px">Add a result</h3><div class="grid rpair"><div class="ph rp" data-rp="before"><div class="rph">Before photo<br><span class="hint">tap to choose</span></div></div><div class="ph rp" data-rp="after"><div class="rph">After photo<br><span class="hint">tap to choose</span></div></div></div>'
@@ -150,7 +159,8 @@ function drawRes(){var g=$('#resG');if(!g)return;var L=D.limits;
   $$('[data-ru]',g).forEach(function(b){b.onclick=function(){E.radd.splice(+b.dataset.ru,1);drawRes();update()}});
   var full=(D.results||[]).length-Object.keys(E.rdel).length+E.radd.length>=L.results,nw=$('.resnew');if(nw)nw.hidden=full}
 function drawPair(){['before','after'].forEach(function(k){var c=$('[data-rp="'+k+'"]');if(!c)return;c.innerHTML=RN[k]?'<img src="'+RN[k]+'" alt=""><div class="tag">'+(k==='before'?'Before':'After')+'</div>':'<div class="rph">'+(k==='before'?'Before':'After')+' photo<br><span class="hint">tap to choose</span></div>'})}
-function trBind(){var tl=document.createElement('div');tl.innerHTML=trLinksCard();var vid=$('#s-vid')||$('#s-ann');vid.parentNode.insertBefore(tl.firstChild,vid.nextSibling);
+function trVidCard(){var t=D.trial;return '<div class="card" id="s-vup"><h2>New videos '+(t?'<span class="hint">(opens when your website is live)</span>':'')+'</h2>'+(t?'<p class="sub">&#128274; Uploading new videos opens once your website goes live. Until then you can choose which of your Instagram videos show (the Videos card above).</p>':'<p class="sub">Want a new video on your website? Write it in the message at the bottom (or send it to us) and we add it for you.</p>')+'</div>'}
+function trBind(){var tl=document.createElement('div');tl.innerHTML=trVidCard()+trLinksCard();var vid=$('#s-vid')||$('#s-ann');while(tl.lastChild)vid.parentNode.insertBefore(tl.lastChild,vid.nextSibling);
   var gal=$('#s-gal'),res=$('#s-res');if(gal&&res)res.parentNode.insertBefore(res,gal);
   $$('[data-tl]').forEach(function(e){e.addEventListener('input',update)});
   $$('[data-rp]').forEach(function(c){c.onclick=function(){pickOne(function(d){RN[c.dataset.rp]=d;drawPair()})}});

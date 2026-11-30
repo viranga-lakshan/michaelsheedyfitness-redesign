@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir _site
-          for f in index.html menu-qr.html edit.html edit-data.json styles.css app.js anim.js trainer.css trainer.js robots.txt .nojekyll img vendor reels; do [ -e "$f" ] && cp -r "$f" _site/; done
+          for f in index.html menu-qr.html edit.html edit-data.json styles.css app.js anim.js trainer.css trainer.js privacy.html terms.html robots.txt .nojekyll img vendor reels; do [ -e "$f" ] && cp -r "$f" _site/; done
           true
       - uses: actions/upload-pages-artifact@v3
         with:

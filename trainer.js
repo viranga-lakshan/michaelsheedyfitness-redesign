@@ -48,8 +48,16 @@
     }
     sync();
   }
+  // pause / play button for the video (it plays by itself, so a keyboard user must be able to stop it): it presses the video the way a click does
+  var tp = document.getElementById('tPause'), tv = document.getElementById('pourVid');
+  if (tp && tv) {
+    var tpLab = function () { var on = !tv.paused; tp.setAttribute('aria-pressed', String(!on)); tp.firstChild.textContent = on ? 'Pause video' : 'Play video'; };
+    tp.addEventListener('click', function () { tv.click(); setTimeout(tpLab, 80); });
+    ['playing', 'pause'].forEach(function (e) { tv.addEventListener(e, tpLab); });
+    tpLab();
+  }
   // before / after: the slider moves the line; keyboard arrows work because it is a real range input
-  $$('.t-ba').forEach(function (f) { var r = f.querySelector('input'); if (r) r.addEventListener('input', function () { f.style.setProperty('--pos', r.value + '%'); }); });
+  $$('.t-ba').forEach(function (f) { var r = f.querySelector('input'); if (r) { r.setAttribute('aria-valuetext', 'Showing ' + r.value + ' percent of the before photo'); r.addEventListener('input', function () { f.style.setProperty('--pos', r.value + '%'); r.setAttribute('aria-valuetext', 'Showing ' + r.value + ' percent of the before photo'); }); } });
 
   // application: six short steps in a dialog. A concept site only shows the flow (nothing is sent);
   // a real site sends it to the coach (free Google Apps Script inbox) or opens an e-mail to the coach.
