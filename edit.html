@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Update your website</title>
+<style>
+:root{--bg:#f4efe8;--card:#fff;--ink:#241810;--mut:#6f5f52;--line:#e3d9cc;--acc:#a8602a;--ok:#2a7d4f;--bad:#b3261e}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:96px}
+header{background:#241810;color:#f4efe8;padding:16px 18px}header h1{margin:0;font-size:19px}header p{margin:2px 0 0;color:#d9c8bd;font-size:14px}
+main{max-width:720px;margin:0 auto;padding:14px 14px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.card h2{margin:0 0 4px;font-size:18px}.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}.hint{font-weight:400;color:var(--mut);font-size:13px}
+input[type=text],input[type=time],input[type=tel],input[type=url],input[type=date],textarea{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}input:focus,textarea:focus,button:focus-visible,.btn:focus-visible{outline:3px solid #e8c9a4;outline-offset:1px;border-color:var(--acc)}
+.chg{border-color:var(--acc)!important;background:#fff9f1}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:130px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 18px;min-height:44px;cursor:pointer;background:var(--acc);color:#fff;text-align:center;display:inline-block}
+button.sec,.btn.sec{background:#eadfd1;color:var(--ink)}button.sm{min-height:38px;padding:7px 14px;font-size:14px}button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rpair{grid-template-columns:1fr 1fr}.rp{cursor:pointer;min-height:150px;display:grid;place-items:center;border:2px dashed #c9b8a4;background:#fffaf3}.rph{text-align:center;font-weight:600;padding:20px 8px;color:#6b5a4a}.rp img{width:100%;height:100%;object-fit:cover}
+.ph{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#faf6f0}.ph img{width:100%;height:120px;object-fit:cover;display:block;background:#e8e0d4}.ph .b{padding:8px;display:flex;gap:6px;flex-wrap:wrap}
+.ph.gone img{opacity:.3;filter:grayscale(1)}.ph.new{border-color:var(--acc)}.tag{font-size:12px;font-weight:700;color:var(--acc);padding:6px 8px 0}.tag.rm{color:var(--bad)}
+.dish{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;display:flex;gap:12px;flex-wrap:wrap}.dish .ph{width:130px;flex:none}.dish .f{flex:1;min-width:200px}.dish.gone{opacity:.45}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center;z-index:9}
+.bar span{color:var(--mut);font-size:14px}.msg{padding:14px 16px;border-radius:12px;margin:14px 0}.msg.err{background:#fde8e6;color:var(--bad)}.msg.ok{background:#e4f4ea;color:var(--ok)}
+.big{text-align:center;padding:40px 18px}.big h2{font-size:24px}.small{font-size:13px;color:var(--mut)}[hidden]{display:none!important}
+.lenmsg{font-size:12.5px;color:#7a6a5c;margin-top:3px}.lenmsg:empty{display:none}.lenmsg.bad{color:#b3261e;font-weight:600}.toolong{border-color:#b3261e!important}
+
+/* live preview */
+.shell{max-width:720px;margin:0 auto}.pv{display:none}
+.pv.open{display:flex;position:fixed;inset:0;z-index:30;background:#f4efe8;flex-direction:column}
+.pvh{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:#fff}.pvh b{font-size:15px}.pvh .hint{flex:1;min-width:160px}
+.seg{display:inline-flex;background:#eadfd1;border-radius:99px;padding:3px}.seg button{background:transparent;color:var(--ink);box-shadow:none;min-height:34px;padding:5px 14px;font-size:13.5px}.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}.seg button:hover:not(:disabled){transform:none;box-shadow:none}.seg button.on:hover{box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.pvbox{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:stretch;background:#e9dfd2}
+.pvbox iframe{border:0;background:#fff;display:block;width:100%;height:100%}
+.pvbox.phone iframe{width:398px;max-width:100%;border:4px solid #241810;border-radius:26px;height:calc(100% - 20px);margin:10px 0;box-shadow:0 14px 40px rgba(36,24,16,.3)}
+.pvbox.desk iframe{position:absolute;left:0;top:0;width:1280px;height:calc(var(--ph)/var(--sc));transform:scale(var(--sc));transform-origin:0 0}
+.bar #pvOpen{background:#241810;color:#fff}
+@media(max-width:1099px){.pvbox.phone iframe{width:100%;border:0;border-radius:0;height:100%;margin:0;box-shadow:none}.pvh .seg{display:none}}
+@media(min-width:1100px){.shell{max-width:1320px;display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:28px;padding:0 20px;align-items:start}.shell main{max-width:none;padding-left:0;padding-right:0}
+  .pv{display:flex;flex-direction:column;position:sticky;top:14px;height:calc(100vh - 100px);margin-top:14px;border:1px solid #eadfd1;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(36,24,16,.08)}
+  #pvOpen,#pvClose{display:none}.trust{max-width:1320px;padding:0 20px}.bar{justify-content:flex-start;padding-left:max(20px,calc((100vw - 1320px)/2 + 20px));max-width:none}}
+/* polished look */
+.trialbar{background:#eef7f1;border:1px solid #cfe6d8;color:#1f5a3a;border-radius:12px;padding:10px 14px;font-size:14px;margin:6px 0 10px}.trialbar.out{background:#fff6e0;border-color:#f0d9a0;color:#7a5200}
+.warn{background:#fff6e0;border:1px solid #f0d9a0;color:#7a5200;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:0 0 12px}.warn[hidden]{display:none}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}.jump a{background:#fff;border:1px solid #eadfd1;border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none}.cl{font-size:12.5px!important;margin:4px 8px 8px!important;color:var(--mut)}.cl select{width:100%;font:inherit;font-size:14px;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;margin-top:3px}.card{scroll-margin-top:12px}
+body{background:linear-gradient(#f4efe8,#efe7dc 60%);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.005em}
+header{background:linear-gradient(135deg,#2b1c12,#4a2d1b);padding:22px 18px 26px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 24px rgba(36,24,16,.25)}
+header .logo{flex:none;width:46px;height:46px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 22px/1 Georgia,serif}
+header h1{font-size:20px;letter-spacing:.01em}header p{font-size:13.5px;line-height:1.4}
+.trust{display:flex;gap:8px 16px;flex-wrap:wrap;max-width:720px;margin:14px auto 0;padding:0 16px;font-size:12.5px;color:var(--mut)}.trust span:before{content:"✓ ";color:var(--ok);font-weight:700}
+.card{border-radius:18px;padding:20px;box-shadow:0 2px 0 rgba(36,24,16,.03),0 10px 28px rgba(36,24,16,.06);border-color:#eadfd1}
+.card h2{font-size:18px;display:flex;align-items:center;gap:10px}.card h2:before{content:"";width:4px;height:18px;border-radius:3px;background:var(--acc);flex:none}
+input[type=text],input[type=time],input[type=tel],input[type=url],textarea{border-radius:12px;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(168,96,42,.15);outline:0}
+button,.btn{transition:transform .12s,box-shadow .15s,background .15s;box-shadow:0 2px 0 rgba(0,0,0,.06)}button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 14px rgba(168,96,42,.3)}
+.ph,.dish{border-radius:16px}.dish{background:#fffdfa}
+.bar{box-shadow:0 -8px 28px rgba(36,24,16,.1);backdrop-filter:blur(8px);background:rgba(255,255,255,.94)}.bar button{min-width:170px}
+@media(max-width:480px){main{padding:8px 10px 20px}.card{padding:16px 14px}.dish .ph{width:100%}.dish .ph img{height:150px}.bar{gap:8px}.bar button{min-width:0;flex:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="logo" id="logo" aria-hidden="true">&#9749;</div><div><h1 id="shopName">Update your website</h1><p>Change your text, opening hours, menu and photos. We check everything before it goes live.</p></div></header>
+<div class="trust"><span>Private link, only for you</span><span>Every change is checked first</span><span>Works on your phone</span></div>
+<div class="shell"><main id="main"><div class="msg" id="loading">Loading your website…</div></main>
+<aside class="pv" id="pv" aria-label="Preview of your website"><div class="pvh"><b>Live preview</b><span class="hint">Your changes show here before you send them.</span><div class="seg" id="pvMode"><button type="button" data-m="phone" class="on">Phone</button><button type="button" data-m="desk">Computer</button></div><button type="button" class="sec sm" id="pvClose">Close</button></div><div class="pvbox phone" id="pvBox"><iframe id="pvf" title="Your website" referrerpolicy="no-referrer"></iframe></div></aside></div>
+<div class="bar" id="bar" hidden><span id="count">No changes yet</span><button class="sec" id="pvOpen" type="button">Preview</button><button id="send" disabled>Send for review</button></div>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var D=null,TOKEN=(location.hash.match(/k=([A-Za-z0-9_\-]+)/)||[])[1]||'',E={text:{},contact:{},hours:{},photo:{},menu:{},cat:{},add:[],newdish:[],radd:[],rdel:{}},TR=false,RN={before:'',after:''},sending=false,sent=false;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function main(h){$('#main').innerHTML=h}
+function fail(t){main('<div class="msg err" role="alert">'+t+'</div>');$('#bar').hidden=true}
+
+fetch('edit-data.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;start()}).catch(function(){fail('We could not load your website details. Please check your internet and open the link again.')});
+
+function start(){
+  document.title='Update '+D.name; $('#shopName').textContent='Update '+D.name;$('#logo').textContent=(D.name||'?').trim().charAt(0).toUpperCase();
+  if(!TOKEN){fail('This link is not complete. Please open the full private link we sent you, or ask us to send it again.');return}
+  var L=D.limits,T=D.text,C=D.contact,H=D.hours,h='';TR=D.kind==='trainer';
+  if(D.trial){var tl=D.trial.left;h+='<div class="trialbar'+(tl?'':' out')+'" role="status">'+(tl?'<b>Free changes left: '+tl+' of '+D.trial.limit+'.</b> Change as many things as you like, then press Send. One Send uses one free change.':'<b>You have used all '+D.trial.limit+' free changes.</b> To keep changing your website, please message the person who sent you this link.')+'</div>'}
+  h+='<div class="jump"><a href="#s-text">Text</a><a href="#s-hero">Main photos</a><a href="#s-menu">Menu</a><a href="#s-gal">Gallery</a><a href="#s-ann">Announcement</a><a href="#s-cl">Closing days</a><a href="#s-lk">Links</a></div><div class="card" id="s-text"><h2>Main text</h2><p class="sub">The words at the top of your website. To make one word stand out, put <b>*stars*</b> around it, like <b>Good *coffee*, all day.</b></p>'
+   +(TR?fld('text','h1','Big headline <span class="hint">(your name, or a short promise)</span>',T.h1,L.h1)+fld('text','sub','Line under the headline',T.sub,L.sub)+fld('text','intro_p','About you',T.intro_p,L.intro_p,true):fld('text','h1','Main headline',T.h1,L.h1)+fld('text','sub','Sub headline',T.sub,L.sub)+fld('text','intro_h2','Intro heading',T.intro_h2,L.intro_h2)+fld('text','intro_p','About your café',T.intro_p,L.intro_p,true))+'</div>';
+  h+='<div class="card" id="s-contact"><h2>Contact</h2><p class="sub">How customers find and reach you.</p>'
+   +fld('contact','address1','Address line 1',C.address1,L.address1)+fld('contact','address2','Address line 2 (town)',C.address2,L.address2)
+   +fld('contact','phones','Phone numbers <span class="hint">(separate with a comma)</span>',C.phones,L.phones,false,'tel')
+   +fld('contact','whatsapp','WhatsApp number <span class="hint">(customers can message you here; leave empty to hide the button)</span>',C.whatsapp,L.whatsapp,false,'tel')
+   +fld('contact','maps_url','Google Maps link <span class="hint">(in Google Maps press Share, then Copy link)</span>',C.maps_url,L.maps_url,false,'url')+'</div>';
+  h+='<div class="card" id="s-hours"><h2>Opening hours</h2><p class="sub">'+(H.known?'':'Your hours are not on the website yet. ')+'Use the 24-hour clock or the time picker.</p>'
+   +'<div class="row"><div><label for="ms_open">Monday – Saturday opens</label><input type="time" id="ms_open" data-h="ms_open" value="'+esc(H.ms_open)+'"></div><div><label for="ms_close">closes</label><input type="time" id="ms_close" data-h="ms_close" value="'+esc(H.ms_close)+'"></div></div>'
+   +'<div class="row"><div><label for="su_open">Sunday opens</label><input type="time" id="su_open" data-h="su_open" value="'+esc(H.su_open)+'"></div><div><label for="su_close">closes</label><input type="time" id="su_close" data-h="su_close" value="'+esc(H.su_close)+'"></div></div>'
+   +'<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="su_closed" data-h="su_closed" style="width:22px;height:22px"'+(H.su_closed?' checked':'')+'> We are closed on Sundays</label></div>';
+  h+='<div class="card" id="s-hero"><h2>Main photos</h2><p class="sub">The big pictures at the top. Tap <b>Change</b> to pick a new one from your phone.</p><div class="grid" id="heroG"></div></div>';
+  if(TR)h+=trCards();
+  h+='<div class="card" id="s-menu"><h2>Menu</h2><p class="sub">Your dishes and drinks. Change a name, a short description or the photo, or add a new one.</p><p class="warn" id="nameWarn" hidden></p><div id="menuG"></div><button class="sec" id="addDish" type="button">+ Add a dish</button></div>';
+  h+='<div class="card" id="s-gal"><h2>Gallery</h2><p class="sub">More photos from your café. Remove ones you do not like, add new ones, and choose which group each photo shows under (Food, Drinks or The space).</p><div class="grid" id="galG"></div><div style="margin-top:12px"><button class="sec" id="addPh" type="button">+ Add photos</button></div></div>';
+  h+=xcards();
+  h+='<div class="card"><h2>Message to us <span class="hint">(optional)</span></h2><label for="note" class="hint">Anything we should know?</label><textarea id="note" data-max="300" placeholder="For example: please use my new logo colours"></textarea></div>';
+  h+='<input type="file" id="pick" accept="image/*" hidden><input type="file" id="pickMany" accept="image/*" multiple hidden>';
+  main(h); $('#bar').hidden=false;
+  if(TR){['#s-contact','#s-hours','#s-menu','#s-cl','#s-lk'].forEach(function(s){var e=$(s);if(e)e.hidden=true});var j=$('.jump');if(j)j.innerHTML='<a href="#s-text">Text</a><a href="#s-hero">Main photo</a><a href="#s-res">Client results</a><a href="#s-gal">Gallery</a><a href="#s-vid">Videos</a><a href="#s-tl">Links</a>';trBind()}
+  $$('[data-f]').forEach(function(e){e.addEventListener('input',onField)});$$('[data-h]').forEach(function(e){e.addEventListener('input',onHours);e.addEventListener('change',onHours)});
+  $('#addDish').onclick=function(){E.newdish.push({name:'',desc:'',image:''});drawMenu()};
+  $('#addPh').onclick=function(){pickMany(function(arr){arr.forEach(function(x){if(E.add.length<D.limits.photos)E.add.push({d:x,cat:'space'})});drawGal();update()})};
+  $$('[data-g],[data-lk],[data-vd]').forEach(function(e){e.addEventListener('input',update);e.addEventListener('change',update)});$('#addCl').onclick=function(){CL.push({d:'',n:''});drawCl()};drawCl();
+  pvInit();
+  $('#send').onclick=send; drawHero();drawMenu();drawGal();update();
+  window.addEventListener('beforeunload',function(e){if(!sent&&count()){e.preventDefault();e.returnValue=''}});
+}
+
+/* ---- announcement, closing days, links, video ---- */
+var LKS=[['facebook','Facebook'],['tiktok','TikTok'],['pickme','PickMe Food'],['ubereats','Uber Eats'],['hungerstation','HungerStation'],['jahez','Jahez'],['keeta','Keeta'],['talabat','Talabat'],['snapchat','Snapchat'],['reviews','Google reviews']],CL=[];
+function xcards(){var B=D.banner||{},h='';CL=(D.closures||[]).map(function(x){return {d:x.d,n:x.n}});
+  h+='<div class="card" id="s-ann"><h2>Announcement <span class="hint">(optional)</span></h2><p class="sub">A short message at the top of your website, for example <b>Closed this Sunday</b> or <b>New menu from Monday</b>. Leave it empty to show nothing.</p>'
+   +'<label for="bn_t">Message</label><input type="text" id="bn_t" data-g="1" data-max="'+D.limits.banner+'" value="'+esc(B.text||'')+'" autocomplete="off">'
+   +'<label for="bn_u">Hide it after this date <span class="hint">(optional)</span></label><input type="date" id="bn_u" data-g="1" value="'+esc(B.until||'')+'"></div>';
+  h+='<div class="card" id="s-cl"><h2>Closing days</h2><p class="sub">Holidays or days you are closed. On those days the website says <b>Closed today</b>.</p><div id="clG"></div><button class="sec sm" id="addCl" type="button">+ Add a day</button></div>';
+  h+='<div class="card" id="s-lk"><h2>Links <span class="hint">(optional)</span></h2><p class="sub">Show your other pages at the bottom of the website. Paste the full address (it starts with https://). Leave empty to hide.</p>'
+   +LKS.map(function(l){return '<label for="lk_'+l[0]+'">'+l[1]+'</label><input type="url" id="lk_'+l[0]+'" data-lk="'+l[0]+'" data-max="'+D.limits.link+'" placeholder="https://" value="'+esc((D.links||{})[l[0]]||'')+'" autocomplete="off">'}).join('')+'</div>';
+  if((D.videos||[]).length)h+='<div class="card" id="s-vid"><h2>Videos</h2><p class="sub">Choose which videos from your Instagram show on your website (up to '+D.limits.videos+'). Fewer videos make the website faster.</p>'
+   +D.videos.map(function(v,i){return '<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" data-vd="'+esc(v.file)+'" style="width:22px;height:22px"'+(v.use?' checked':'')+'> '+esc(v.label)+'</label>'}).join('')+'</div>';
+  return h}
+function drawCl(){var g=$('#clG');g.innerHTML=CL.map(function(x,i){return '<div class="row clrow" style="margin-bottom:8px"><div><label for="cd'+i+'" class="hint">Date</label><input type="date" id="cd'+i+'" data-ci="'+i+'" data-c="d" value="'+esc(x.d)+'"></div><div><label for="cn'+i+'" class="hint">Note (optional)</label><input type="text" id="cn'+i+'" data-ci="'+i+'" data-c="n" data-max="'+D.limits.closure_note+'" placeholder="Poya day" value="'+esc(x.n)+'"></div><div style="flex:none;min-width:0"><button class="sec sm" data-cx="'+i+'" type="button">Remove</button></div></div>'}).join('');
+  $$('[data-ci]',g).forEach(function(e){e.oninput=e.onchange=function(){CL[+e.dataset.ci][e.dataset.c]=e.value;update()}});
+  $$('[data-cx]',g).forEach(function(b){b.onclick=function(){CL.splice(+b.dataset.cx,1);drawCl();update()}});$('#addCl').hidden=CL.length>=D.limits.closures}
+function xbuild(ch){var t=($('#bn_t').value||'').trim(),u=$('#bn_u').value||'',B=D.banner||{};
+  if(t!==(B.text||'')||(t&&u!==(B.until||'')))ch.push({kind:'banner',text:t,until:t?u:''});
+  var cl=CL.filter(function(x){return x.d}).map(function(x){return {d:x.d,n:(x.n||'').trim()}}).sort(function(a,b){return a.d<b.d?-1:1});
+  if(JSON.stringify(cl)!==JSON.stringify((D.closures||[]).map(function(x){return {d:x.d,n:x.n||''}})))ch.push({kind:'closures',items:cl});
+  var lk={},n=0;$$('[data-lk]').forEach(function(e){var v=e.value.trim();if(v!==((D.links||{})[e.dataset.lk]||'')){lk[e.dataset.lk]=v;n++}});if(n)ch.push({kind:'links',links:lk});
+  if(TR)trBuild(ch);
+  var vs=$$('[data-vd]');if(vs.length){var on=vs.filter(function(e){return e.checked}).map(function(e){return e.dataset.vd}),was=D.videos.filter(function(v){return v.use}).map(function(v){return v.file});if(on.slice().sort().join('|')!==was.slice().sort().join('|'))ch.push({kind:'video',files:on})}}
+/* ---- personal-trainer cards: client results (before / after) and social links; each card shows the pictures it changes ---- */
+var TLS=[['tiktok','TikTok','@name'],['facebook','Facebook','name or link'],['youtube','YouTube','@name'],['x','X (Twitter)','@name'],['linkedin','LinkedIn','name or link'],['booking','Booking link','https://calendly.com/...'],['email','Email','you@example.com']];
+function trCards(){var L=D.limits,h='';
+  h+='<div class="card" id="s-res"><h2>Client results</h2><p class="sub">Before and after photos of a client, with a short story. <b>Only add photos your client agreed to share.</b> Up to '+L.results+' results.</p><div id="resG"></div>'
+   +'<div class="resnew"><h3 style="margin:14px 0 8px;font-size:17px">Add a result</h3><div class="grid rpair"><div class="ph rp" data-rp="before"><div class="rph">Before photo<br><span class="hint">tap to choose</span></div></div><div class="ph rp" data-rp="after"><div class="rph">After photo<br><span class="hint">tap to choose</span></div></div></div>'
+   +'<label for="rs_n">Client name or first name <span class="hint">(optional)</span></label><input type="text" id="rs_n" data-max="'+L.result_name+'" autocomplete="off">'
+   +'<label for="rs_s">Their story <span class="hint">(2 or 3 lines: goal, what changed, how long)</span></label><textarea id="rs_s" data-max="'+L.result_story+'" rows="3"></textarea>'
+   +'<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="rs_ok" style="width:22px;height:22px"> My client agreed that these photos can be on my website</label>'
+   +'<p class="warn" id="rsMsg" hidden></p><button class="sec" id="rsAdd" type="button">+ Add this result</button></div></div>';
+  return h}
+function trLinksCard(){var V=D.tlinks||{};return '<div class="card" id="s-tl"><h2>Social links and contact</h2><p class="sub">Leave a box empty and that icon or button is not shown on your website.</p>'
+   +TLS.map(function(l){return '<label for="tl_'+l[0]+'">'+l[1]+'</label><input type="'+(l[0]==='email'?'email':'text')+'" id="tl_'+l[0]+'" data-tl="'+l[0]+'" data-max="200" placeholder="'+l[2]+'" value="'+esc(V[l[0]]||'')+'" autocomplete="off">'}).join('')+'</div>'}
+function drawRes(){var g=$('#resG');if(!g)return;var L=D.limits;
+  g.innerHTML=(D.results||[]).map(function(r){var gone=E.rdel[r.key];return '<div class="dish'+(gone?' gone':'')+'"><div class="grid rpair"><div class="ph"><img src="'+esc(r.before)+'" alt=""><div class="tag">Before</div></div><div class="ph"><img src="'+esc(r.after)+'" alt=""><div class="tag">After</div></div></div>'
+     +'<p style="margin:8px 0"><b>'+esc(r.name||'Client')+'</b> '+esc(r.story||'')+'</p><button class="sec sm" data-rx="'+esc(r.key)+'" type="button">'+(gone?'Keep it':'Remove')+'</button></div>'}).join('')
+   +E.radd.map(function(r,i){return '<div class="dish"><div class="grid rpair"><div class="ph new"><img src="'+r.before+'" alt=""><div class="tag">Before (new)</div></div><div class="ph new"><img src="'+r.after+'" alt=""><div class="tag">After (new)</div></div></div>'
+     +'<p style="margin:8px 0"><b>'+esc(r.name||'Client')+'</b> '+esc(r.story||'')+'</p><button class="sec sm" data-ru="'+i+'" type="button">Undo</button></div>'}).join('');
+  $$('[data-rx]',g).forEach(function(b){b.onclick=function(){var k=b.dataset.rx;if(E.rdel[k])delete E.rdel[k];else E.rdel[k]=true;drawRes();update()}});
+  $$('[data-ru]',g).forEach(function(b){b.onclick=function(){E.radd.splice(+b.dataset.ru,1);drawRes();update()}});
+  var full=(D.results||[]).length-Object.keys(E.rdel).length+E.radd.length>=L.results,nw=$('.resnew');if(nw)nw.hidden=full}
+function drawPair(){['before','after'].forEach(function(k){var c=$('[data-rp="'+k+'"]');if(!c)return;c.innerHTML=RN[k]?'<img src="'+RN[k]+'" alt=""><div class="tag">'+(k==='before'?'Before':'After')+'</div>':'<div class="rph">'+(k==='before'?'Before':'After')+' photo<br><span class="hint">tap to choose</span></div>'})}
+function trBind(){var tl=document.createElement('div');tl.innerHTML=trLinksCard();var vid=$('#s-vid')||$('#s-ann');vid.parentNode.insertBefore(tl.firstChild,vid.nextSibling);
+  var gal=$('#s-gal'),res=$('#s-res');if(gal&&res)res.parentNode.insertBefore(res,gal);
+  $$('[data-tl]').forEach(function(e){e.addEventListener('input',update)});
+  $$('[data-rp]').forEach(function(c){c.onclick=function(){pickOne(function(d){RN[c.dataset.rp]=d;drawPair()})}});
+  $('#rsAdd').onclick=function(){var m=$('#rsMsg'),nm=$('#rs_n').value.trim(),st=$('#rs_s').value.trim();
+    var bad=!RN.before||!RN.after?'Please choose both photos (before and after).':!$('#rs_ok').checked?'Please tick the box: your client agreed to share these photos.':nm.length>D.limits.result_name?'The name is too long.':st.length>D.limits.result_story?'The story is too long.':'';
+    m.hidden=!bad;m.textContent=bad;if(bad)return;
+    E.radd.push({before:RN.before,after:RN.after,name:nm,story:st});RN={before:'',after:''};$('#rs_n').value='';$('#rs_s').value='';$('#rs_ok').checked=false;drawPair();drawRes();update()};
+  drawRes()}
+function trBuild(ch){Object.keys(E.rdel).forEach(function(k){ch.push({kind:'result_remove',key:k})});
+  E.radd.forEach(function(r){ch.push({kind:'result_add',before:r.before,after:r.after,name:r.name,story:r.story})});
+  var lk={},n=0,V=D.tlinks||{};$$('[data-tl]').forEach(function(e){var v=e.value.trim();if(v!==(V[e.dataset.tl]||'')){lk[e.dataset.tl]=v;n++}});if(n)ch.push({kind:'tlinks',links:lk})}
+var GEN=/^(house (plate|special|drink|dish)|dish|drink|item|menu item|special|todo.*)$/i;
+function nameWarn(){var w=$('#nameWarn');if(!w)return;var n=D.menu.filter(function(m){var e=E.menu[m.slot]||{};if(e.remove)return false;var nm=(e.name!==undefined?e.name:m.name).trim();return GEN.test(nm)}).length;
+  w.hidden=!n;w.textContent=n?n+(n>1?' dishes still have':' dish still has')+' a placeholder name like “House plate”. Give each dish its real name so customers know what it is.':''}
+
+/* ---- live preview: the real website beside the form (a full-screen sheet on phones); changes show before they are sent ---- */
+var PV={mode:'phone',timer:0,last:'',ready:false};
+function emh(s){return esc(s).replace(/\*([^*]{1,30})\*/g,'<em>$1</em>')}
+function cur(g,k){return E[g][k]!==undefined?E[g][k]:((D[g]||{})[k]||'')}
+function pvLayout(){var b=$('#pvBox');if(!b)return;var m=innerWidth<1100?'phone':PV.mode;b.className='pvbox '+m;
+  if(m==='desk'){b.style.setProperty('--sc',b.clientWidth/1280);b.style.setProperty('--ph',b.clientHeight+'px')}
+  $$('#pvMode button').forEach(function(x){x.classList.toggle('on',x.dataset.m===PV.mode)})}
+function pvSoon(){clearTimeout(PV.timer);PV.timer=setTimeout(pvApply,120)}
+function pvApply(){var f=$('#pvf'),d;try{d=f&&f.contentDocument}catch(e){return}if(!PV.ready||!d||!d.body)return;
+  var q=function(s){return d.querySelector(s)};
+  var set=function(el,v,html){if(!el)return;if(html)el.innerHTML=emh(v);else el.textContent=v};
+  set(q('.hero h1'),cur('text','h1'),1);set(q('.hero-sub'),cur('text','sub'));set(q('#intro h2.big'),cur('text','intro_h2'),1);set(q('#intro .intro-copy p'),cur('text','intro_p'));
+  var bt=($('#bn_t')||{}).value||'',bu=($('#bn_u')||{}).value||'',n=q('#heroNote');
+  if(bt.trim()){if(!n){n=d.createElement('p');n.className='hero-note';n.id='heroNote';n.innerHTML='<span></span>';var hi=q('.hero-in');if(hi)hi.insertBefore(n,hi.firstChild)}
+    if(n){n.firstChild.textContent=bt.trim();n.hidden=false}}else if(n)n.hidden=true;
+  D.menu.forEach(function(m){var e=E.menu[m.slot]||{},im=d.querySelector('.m-card img[src$="'+m.img+'"]');if(!im)return;var c=im.closest('.m-card');c.style.display=e.remove?'none':'';
+    var h3=c.querySelector('h3'),p=c.querySelector('p'),pe=c.querySelector('.price'),pr=e.price!==undefined?e.price:(m.price||'');
+    if(h3)h3.textContent=e.name!==undefined?e.name:m.name;if(p)p.textContent=e.desc!==undefined?e.desc:m.desc;
+    if(pr){if(!pe&&h3){pe=d.createElement('span');pe.className='price';h3.parentNode.insertBefore(pe,h3.nextSibling)}if(pe){pe.textContent=pr;pe.style.display=''}}else if(pe)pe.style.display='none';
+    if(!im.dataset.orig)im.dataset.orig=im.getAttribute('src');if(e.image){im.removeAttribute('srcset');im.src=e.image}else if(im.dataset.orig&&im.getAttribute('src')!==im.dataset.orig)im.src=im.dataset.orig});
+  D.hero.concat(D.gallery).forEach(function(it){var st=E.photo[it.slot]||{};[].forEach.call(d.querySelectorAll('img[src$="'+it.img+'"],img[data-src$="'+it.img+'"]'),function(im){
+    if(!im.dataset.orig)im.dataset.orig=im.getAttribute('src')||'';if(st.image){im.removeAttribute('srcset');im.src=st.image}else if(im.dataset.orig&&im.getAttribute('src')!==im.dataset.orig)im.src=im.dataset.orig;im.style.opacity=st.remove?'.12':''})})}
+var PVMAP={'s-text':'.hero','s-hero':'.hero','s-ann':'.hero','s-menu':'#menu','s-gal':'#gallery','s-contact':'#visit','s-hours':'#visit','s-cl':'#visit','s-lk':'.ftr'};
+function pvScroll(e){var c=e.target.closest&&e.target.closest('.card[id]');if(!c||PV.last===c.id)return;PV.last=c.id;var f=$('#pvf'),d;try{d=f.contentDocument}catch(x){return}var t=d&&d.querySelector(PVMAP[c.id]);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
+function pvInit(){var f=$('#pvf');f.onload=function(){PV.ready=true;try{var d=f.contentDocument,st=d.createElement('style');st.textContent='html{scrollbar-width:none}::-webkit-scrollbar{display:none}';d.head.appendChild(st)}catch(e){}pvApply()};f.src='./?pv='+Date.now();
+  $$('#pvMode button').forEach(function(b){b.onclick=function(){PV.mode=b.dataset.m;pvLayout()}});
+  $('#pvOpen').onclick=function(){$('#pv').classList.add('open');pvLayout();pvApply()};$('#pvClose').onclick=function(){$('#pv').classList.remove('open')};
+  $('#main').addEventListener('focusin',pvScroll);addEventListener('resize',pvLayout);pvLayout()}
+function fld(grp,key,label,val,max,area,type){var id='f_'+grp+'_'+key,a='data-f="'+grp+':'+key+'" id="'+id+'" data-max="'+max+'"';
+  return '<label for="'+id+'">'+label+'</label>'+(area?'<textarea '+a+'>'+esc(val)+'</textarea>':'<input type="'+(type||'text')+'" '+a+' value="'+esc(val)+'" autocomplete="off">')}
+function onField(e){var p=e.target.dataset.f.split(':'),grp=p[0],k=p[1],orig=(D[grp]||{})[k]||'',v=e.target.value.trim();
+  if(v===String(orig).trim()){delete E[grp][k];e.target.classList.remove('chg')}else{E[grp][k]=v;e.target.classList.add('chg')}update()}
+function onHours(e){var k=e.target.dataset.h,v=e.target.type==='checkbox'?e.target.checked:e.target.value,orig=D.hours[k];
+  if(String(v)===String(orig===undefined?'':orig)||(v===false&&!orig)){delete E.hours[k];e.target.classList.remove('chg')}else{E.hours[k]=v;e.target.classList.add('chg')}update()}
+
+/* ---- pictures: chosen on the phone, made smaller in the browser (so sending is fast), then shown as a preview ---- */
+function shrink(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var m=1600,k=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+  if(Math.min(im.naturalWidth,im.naturalHeight)<300){URL.revokeObjectURL(u);no('That photo is too small. Please pick a bigger one.');return}
+  var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};
+  im.onerror=function(){URL.revokeObjectURL(u);no('That file is not a photo we can use.')};im.src=u})}
+function pickOne(cb){var f=$('#pick');f.value='';f.onchange=function(){if(!f.files[0])return;shrink(f.files[0]).then(cb,function(m){alert(m)})};f.click()}
+function pickMany(cb){var f=$('#pickMany');f.value='';f.onchange=function(){var fs=[].slice.call(f.files).slice(0,D.limits.photos);Promise.all(fs.map(function(x){return shrink(x).then(function(d){return d},function(){return null})})).then(function(a){a=a.filter(Boolean);if(a.length<fs.length)alert('Some files were skipped (not usable photos).');cb(a)})};f.click()}
+
+function phCard(img,slotKey,kind){var st=E.photo[slotKey]||{},src=st.image||img,gone=st.remove;
+  return '<div class="ph'+(gone?' gone':'')+(st.image?' new':'')+'" data-s="'+esc(slotKey)+'"><img src="'+esc(src)+'" alt=""'+(st.image?'':' loading="lazy"')+'>'+(st.image?'<div class="tag">New photo</div>':'')+(gone?'<div class="tag rm">Will be removed</div>':'')
+   +'<div class="b">'+(gone?'<button class="sec sm" data-a="undo" type="button">Undo</button>':'<button class="sec sm" data-a="chg" type="button">Change</button><button class="sec sm" data-a="rm" type="button">Remove</button>')+'</div></div>'}
+function drawHero(){var g=$('#heroG');g.innerHTML=D.hero.map(function(h){return phCard(h.img,h.slot)}).join('');bindPh(g)}
+function catSel(cur,attr){return '<label class="cl">Shows under<select '+attr+'>'+(TR?[['workout','Training'],['food','Nutrition'],['life','Life']]:[['food','Food'],['coffee','Drinks'],['space','The space']]).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'}
+function drawGal(){var g=$('#galG');g.innerHTML=D.gallery.map(function(h){var cur=E.cat[h.slot]||h.cat;return phCard(h.img,h.slot).replace(/<\/div>$/,catSel(cur,'data-gc="'+esc(h.slot)+'"')+'</div>')}).join('')+E.add.map(function(a,i){var d=a.d;return '<div class="ph new"><img src="'+d+'" alt=""><div class="tag">New photo</div><div class="b"><button class="sec sm" data-x="'+i+'" type="button">Remove</button></div>'+catSel(a.cat,'data-ac="'+i+'"')+'</div>'}).join('');
+  $$('[data-gc]',g).forEach(function(s){var h=D.gallery.filter(function(x){return x.slot===s.dataset.gc})[0];s.onchange=function(){if(s.value===h.cat)delete E.cat[h.slot];else E.cat[h.slot]=s.value;update()}});
+  $$('[data-ac]',g).forEach(function(s){s.onchange=function(){E.add[+s.dataset.ac].cat=s.value}});
+  bindPh(g);$$('[data-x]',g).forEach(function(b){b.onclick=function(){E.add.splice(+b.dataset.x,1);drawGal();update()}})}
+function bindPh(g){$$('.ph[data-s]',g).forEach(function(c){var s=c.dataset.s;$$('[data-a]',c).forEach(function(b){b.onclick=function(){var a=b.dataset.a;
+  if(a==='chg')pickOne(function(d){E.photo[s]={image:d};redraw();update()});else if(a==='rm'){E.photo[s]={remove:true};redraw();update()}else{delete E.photo[s];redraw();update()}}})})}
+function redraw(){drawHero();drawGal()}
+
+/* ---- menu ---- */
+function drawMenu(){var g=$('#menuG');
+  g.innerHTML=D.menu.map(function(m,i){var e=E.menu[m.slot]||{},nm=e.name!==undefined?e.name:m.name,ds=e.desc!==undefined?e.desc:m.desc,pr=e.price!==undefined?e.price:(m.price||''),src=e.image||m.img,gone=e.remove;
+    return '<div class="dish'+(gone?' gone':'')+'" data-m="'+esc(m.slot)+'"><div class="ph'+(e.image?' new':'')+'"><img src="'+esc(src)+'" alt=""><div class="b">'+(gone?'':'<button class="sec sm" data-a="img" type="button">Change photo</button>')+'</div></div><div class="f">'
+     +'<label for="mn'+i+'">Name</label><input type="text" id="mn'+i+'" data-k="name" data-max="'+D.limits.menu_name+'" value="'+esc(nm)+'"'+(gone?' disabled':'')+'><label for="md'+i+'">Short description</label><input type="text" id="md'+i+'" data-k="desc" data-max="'+D.limits.menu_desc+'" value="'+esc(ds)+'"'+(gone?' disabled':'')+'><label for="mp'+i+'">Price <span class="hint">(optional - empty = no price shown)</span></label><input type="text" id="mp'+i+'" data-k="price" data-max="'+D.limits.menu_price+'" placeholder="for example Rs. 650" inputmode="text" value="'+esc(pr)+'"'+(gone?' disabled':'')+'>'
+     +'<div style="margin-top:10px"><button class="sec sm" data-a="'+(gone?'undo':'rm')+'" type="button">'+(gone?'Undo remove':'Remove this dish')+'</button></div></div></div>'}).join('')
+   +E.newdish.map(function(d,i){return '<div class="dish" data-n="'+i+'"><div class="ph'+(d.image?' new':'')+'">'+(d.image?'<img src="'+d.image+'" alt="">':'<div style="height:120px;display:grid;place-items:center;color:#8a7a6c;font-size:13px">No photo yet</div>')+'<div class="b"><button class="sec sm" data-a="nimg" type="button">'+(d.image?'Change photo':'Add photo')+'</button></div></div><div class="f"><div class="tag" style="padding:0">New dish</div>'
+     +'<label for="nn'+i+'">Name</label><input type="text" id="nn'+i+'" data-k="name" data-max="'+D.limits.menu_name+'" value="'+esc(d.name)+'"><label for="nd'+i+'">Short description</label><input type="text" id="nd'+i+'" data-k="desc" data-max="'+D.limits.menu_desc+'" value="'+esc(d.desc)+'"><label for="np'+i+'">Price <span class="hint">(optional)</span></label><input type="text" id="np'+i+'" data-k="price" data-max="'+D.limits.menu_price+'" placeholder="for example Rs. 650" value="'+esc(d.price||'')+'"><div style="margin-top:10px"><button class="sec sm" data-a="ndel" type="button">Remove</button></div></div></div>'}).join('');
+  $$('.dish[data-m]',g).forEach(function(c){var s=c.dataset.m,m=D.menu.filter(function(x){return x.slot===s})[0];
+    $$('input[data-k]',c).forEach(function(i){i.oninput=function(){var e=E.menu[s]=E.menu[s]||{};e[i.dataset.k]=i.value;if(e.name===m.name)delete e.name;if(e.desc===m.desc)delete e.desc;if(e.price===(m.price||''))delete e.price;cleanM(s);update()}});
+    $$('[data-a]',c).forEach(function(b){b.onclick=function(){var a=b.dataset.a,e=E.menu[s]=E.menu[s]||{};
+      if(a==='img')pickOne(function(d){e.image=d;drawMenu();update()});else if(a==='rm'){e.remove=true;drawMenu();update()}else{delete e.remove;cleanM(s);drawMenu();update()}}})});
+  $$('.dish[data-n]',g).forEach(function(c){var i=+c.dataset.n,d=E.newdish[i];$$('input[data-k]',c).forEach(function(x){x.oninput=function(){d[x.dataset.k]=x.value;update()}});
+    $$('[data-a]',c).forEach(function(b){b.onclick=function(){if(b.dataset.a==='ndel'){E.newdish.splice(i,1);drawMenu();update()}else pickOne(function(x){d.image=x;drawMenu();update()})}})})}
+function cleanM(s){var e=E.menu[s];if(e&&!Object.keys(e).length)delete E.menu[s]}
+
+/* ---- after sending: wait until the website really shows the change ---- */
+/* unsure = the browser could not read Google's answer (some browsers block the answer's address, script.googleusercontent.com,
+   although the request itself arrived). Then we confirm by watching the website itself, and offer Send again only if nothing changes. */
+function thanks(unsure){sent=true;$('#bar').hidden=true;
+  main('<div class="card big" role="status" aria-live="polite"><h2>'+(unsure?'Sent!':'Thank you!')+'</h2><p id="live">'+(unsure?'Your changes were sent. We are checking that they arrived&hellip;':'We received your changes. Your website is updating&hellip;')+'</p><p class="small" id="liveSub">This usually takes less than a minute. You can keep this page open.</p><div id="liveBtns"><button type="button" class="sec" onclick="location.reload()">Make another change</button></div></div>');
+  watchLive(unsure)}
+function watchLive(unsure){var t0=Date.now(),rev=D.rev;function again(){
+  if(Date.now()-t0>(unsure?180000:240000)){
+    if(!unsure){$('#live').textContent='We received your changes.';$('#liveSub').textContent='They are taking a little longer than usual. They will appear on your website soon.';return}
+    $('#live').textContent='Your changes are on their way.';$('#liveSub').textContent='Some changes are checked by us before they go live, so this can take a while. If nothing changes on your website within a few hours, press Send again (the same changes are never applied twice).';
+    if(!$('#resend'))$('#liveBtns').insertAdjacentHTML('afterbegin','<button type="button" id="resend" style="margin-right:8px">Send again</button>');
+    $('#resend').onclick=function(){var r=$('#resend');r.disabled=true;r.textContent='Sending…';post(LAST).then(function(){$('#live').innerHTML='<b>Received.</b> Thank you!';$('#liveSub').textContent='Your website will show the change soon.';r.remove()},function(e){r.disabled=false;r.textContent='Send again';if(e&&e.net){$('#liveSub').textContent='Still no answer from the internet. Please check your connection and try again.'}else{$('#liveSub').textContent=(e&&e.message)||'Please try again.'}})};
+    return}
+  fetch('edit-data.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    if(d.rev&&d.rev!==rev){$('#live').innerHTML='<b>Done!</b> Your website is updated.';$('#liveSub').textContent='Open your website to see the change (refresh the page if you do not see it yet).'+(d.trial?(d.trial.left?' You have '+d.trial.left+' free change'+(d.trial.left>1?'s':'')+' left.':' That was your last free change.'):'');$('#liveBtns').insertAdjacentHTML('afterbegin','<a class="btn" href="./" style="margin-right:8px">Open my website</a>')}
+    else setTimeout(again,3000)}).catch(function(){setTimeout(again,4000)})}
+  setTimeout(again,3000)}
+
+/* ---- sending ---- */
+function build(){var ch=[],k;
+  Object.keys(E.text).forEach(function(f){ch.push({kind:'text',field:f,to:E.text[f]})});Object.keys(E.contact).forEach(function(f){ch.push({kind:'text',field:f,to:E.contact[f]})});
+  if(Object.keys(E.hours).length){var h={kind:'hours'};Object.keys(E.hours).forEach(function(f){h[f]=E.hours[f]});ch.push(h)}
+  Object.keys(E.photo).forEach(function(s){var e=E.photo[s];ch.push(e.remove?{kind:'photo_remove',slot:s}:{kind:'photo_replace',slot:s,image:e.image})});
+  Object.keys(E.menu).forEach(function(s){var e=E.menu[s];if(e.remove)ch.push({kind:'menu_remove',slot:s});else{var o={kind:'menu_edit',slot:s};if(e.name!==undefined)o.name=e.name;if(e.desc!==undefined)o.desc=e.desc;if(e.price!==undefined)o.price=e.price;if(e.image)o.image=e.image;ch.push(o)}});
+  Object.keys(E.cat).forEach(function(s){ch.push({kind:'photo_cat',slot:s,cat:E.cat[s]})});E.add.forEach(function(a){ch.push({kind:'photo_add',image:a.d,cat:a.cat})});E.newdish.forEach(function(d){if(d.name.trim()&&d.image)ch.push({kind:'menu_add',name:d.name,desc:d.desc,price:d.price||'',image:d.image})});xbuild(ch);return ch}
+function count(){return build().length}
+/* too-long text: a clear message under the box (no silent cutting) and Send stays off until fixed */
+function lens(){var over=0;$$('[data-max]').forEach(function(e){var m=+e.dataset.max,n=e.value.trim().length,x=e.nextElementSibling;
+  if(!x||!x.classList||!x.classList.contains('lenmsg')){x=document.createElement('div');x.className='lenmsg';e.parentNode.insertBefore(x,e.nextSibling)}
+  if(n>m){over++;x.className='lenmsg bad';x.textContent='Too long: '+n+' characters. The most that fits nicely is '+m+'. Please make it '+(n-m)+' shorter.';e.classList.add('toolong')}
+  else{e.classList.remove('toolong');x.className='lenmsg'+(n>m*.8?' near':'');x.textContent=n>m*.8?n+' of '+m+' characters':''}});return over}
+function update(){var n=count(),o=lens(),b=$('#send');nameWarn();pvSoon();$('#count').textContent=(D.trial&&D.trial.left<=0)?'No free changes left':o?'Some text is too long. Please shorten it.':n?n+' change'+(n>1?'s':'')+' ready':'No changes yet';b.disabled=!n||sending||o>0||!!(D.trial&&D.trial.left<=0)}
+var CID=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^a-z0-9]/g,'').slice(0,24),LAST='';
+/* one request to the inbox. Rejects with {net:true} when the browser got no readable answer (offline, or the answer was blocked) */
+function post(body){return fetch(D.inbox,{method:'POST',body:body}).then(function(r){return r.json()},function(){var e=new Error('no answer');e.net=true;throw e})
+  .then(function(r){if(!r||!r.ok)throw new Error(r&&r.error||'The inbox did not accept the request.');return r})}
+function send(){var ch=build();if(!ch.length||sending)return;
+  var bad=E.newdish.filter(function(d){return d.name.trim()&&!d.image||!d.name.trim()&&d.image});if(bad.length&&!confirm('A new dish needs both a name and a photo. Send without the unfinished dish?'))return;
+  var body=JSON.stringify({action:'submit',submission:{v:1,site:D.site,token:TOKEN,cid:CID,note:($('#note')||{}).value||'',changes:ch}});
+  if(body.length>12e6){alert('Too many or too big photos. Please remove a few and try again.');return}
+  sending=true;LAST=body;var b=$('#send');b.disabled=true;b.textContent='Sending…';
+  post(body).then(function(){thanks(false)},function(e){
+    if(e&&e.net&&navigator.onLine!==false){thanks(true);return}          // the request most likely arrived: confirm by watching the website, never show a false error
+    sending=false;b.textContent='Send for review';update();var m=$('#err');if(!m){m=document.createElement('div');m.id='err';m.className='msg err';m.setAttribute('role','alert');$('#main').insertBefore(m,$('#main').firstChild)}
+    m.textContent=e&&e.net?'You seem to be offline. Please check your internet and press Send again. Your changes are still here.':'We could not send your changes ('+e.message+'). Your changes are still here.';window.scrollTo(0,0)})}
+})();
+</script></body></html>
